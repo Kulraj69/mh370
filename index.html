@@ -1,0 +1,695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MH370 — The Complete Public Record</title>
+<meta name="claude:search" content="A detailed illustrated dossier on Malaysia Airlines Flight 370, missing since 8 March 2014. Covers the minute-by-minute timeline, the Inmarsat satellite handshake data and how BTO and BFO ring geometry works, the 7th arc, every piece of recovered debris and the ocean drift modelling, the full history of the seabed searches including the Ocean Infinity campaign running now, and a ranked comparison of candidate crash locations. Hand-drawn SVG maps and diagrams throughout, plus an index of downloadable primary sources.">
+<style>
+:root{--bg:#070d14;--bg2:#0c1621;--panel:#101e2c;--line:#1e3448;--line2:#2a4a66;--ink:#e6eef5;--dim:#92a8bd;--dim2:#6b8299;--acc:#4db6e8;--warm:#f0a04b;--hot:#e8604d;--good:#5ec98a;--vio:#a98ae0}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 ui-sans-serif,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+h1,h2,h3,h4{line-height:1.18;letter-spacing:-.02em;margin:0}
+h2{font-size:clamp(24px,3.4vw,33px);margin:0 0 6px}
+h3{font-size:19px;margin:30px 0 8px;color:#fff}
+h4{font-size:15px;margin:22px 0 6px;color:var(--acc);text-transform:uppercase;letter-spacing:.09em}
+p{margin:0 0 14px}
+a{color:var(--acc)}
+small{font-size:13px;color:var(--dim)}
+svg{display:block;width:100%;height:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{border-bottom:1px solid var(--line);background:radial-gradient(900px 420px at 18% -10%,#14354d 0%,transparent 62%),linear-gradient(180deg,#09131d,#070d14)}
+.hero .wrap{padding-top:52px;padding-bottom:40px}
+.kicker{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin-bottom:16px}
+.hero h1{font-size:clamp(34px,6.4vw,62px);font-weight:700}
+.hero h1 span{display:block;color:var(--dim);font-weight:400;font-size:clamp(17px,2.4vw,24px);letter-spacing:-.01em;margin-top:12px;max-width:30ch}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:34px}
+.facts div{background:var(--bg2);padding:13px 14px}
+.facts b{display:block;font-size:19px;font-weight:650;color:#fff}
+.facts span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2)}
+</style>
+<header class="hero"><div class="wrap">
+<div class="kicker">Open-source dossier · compiled 29 December 2026</div>
+<h1>MH370<span>Everything the public record actually establishes about where a Boeing 777 went, and where it probably lies tonight.</span></h1>
+<div class="facts">
+<div><b>239</b><span>people aboard</span></div>
+<div><b>4,643</b><span>days missing</span></div>
+<div><b>3</b><span>confirmed debris pieces</span></div>
+<div><b>~240,000</b><span>km² seabed searched</span></div>
+<div><b>0</b><span>wreckage found</span></div>
+</div>
+</div></header>
+
+<style>
+.live{background:linear-gradient(90deg,#1a2a16,#0f1a22);border-bottom:1px solid #2d4a2c}
+.live .wrap{padding:14px 20px;display:flex;gap:14px;align-items:flex-start;flex-wrap:wrap}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--good);box-shadow:0 0 0 4px rgba(94,201,138,.18);flex:none;margin-top:8px}
+.live p{margin:0;font-size:14.5px;flex:1;min-width:260px}
+.live b{color:var(--good)}
+</style>
+<div class="live"><div class="wrap">
+<div class="dot"></div>
+<p><b>The search is live right now.</b> Ocean Infinity's robotic vessel <i>Armada 86&nbsp;05</i> restarted seabed scanning on 6 December 2026 and, after a resupply at sea off Rottnest Island on 19 December, was back on site and surveying as of 27 December, tracked near <b>34.36°S, 94.72°E</b> — a few kilometres from the single most-favoured impact point in the technical literature. No wreckage has been announced. The contract runs a cumulative 60 search days; Malaysia pays US$70m only on a find.</p>
+</div></div>
+
+<style>
+.wrap section{padding:46px 0;border-bottom:1px solid var(--line)}
+.num{font-size:12px;letter-spacing:.2em;color:var(--dim2);text-transform:uppercase;margin-bottom:10px}
+.lede{font-size:18px;color:var(--dim);max-width:72ch;margin-bottom:8px}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:720px){.cols{grid-template-columns:1fr}}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:18px 20px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin:14px 0}
+th{text-align:left;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim2);border-bottom:1px solid var(--line2);padding:8px 10px 8px 0;font-weight:600;vertical-align:bottom}
+td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.t{font-variant-numeric:tabular-nums;white-space:nowrap;color:#fff;font-weight:600}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;padding:2px 7px;border-radius:20px;border:1px solid;font-weight:600;white-space:nowrap}
+.t-est{color:var(--good);border-color:#2c5a3f;background:#112419}
+.t-inf{color:var(--warm);border-color:#5e4322;background:#241a0e}
+.t-con{color:var(--hot);border-color:#5e2d26;background:#24110e}
+figure{margin:26px 0 10px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px;overflow:hidden}
+figcaption{font-size:13px;color:var(--dim);margin-top:12px;padding-top:11px;border-top:1px solid var(--line)}
+figcaption b{color:var(--ink)}
+ul{margin:0 0 14px;padding-left:20px}
+li{margin-bottom:7px}
+.note{font-size:13.5px;color:var(--dim);border-left:2px solid var(--line2);padding-left:14px;margin:16px 0}
+</style>
+
+<div class="wrap">
+
+<section id="key">
+<div class="num">00 — How to read this</div>
+<h2>Three tiers of certainty</h2>
+<p class="lede">Almost everything written about MH370 mixes hard instrument data with inference and with speculation. This dossier labels which is which, every time.</p>
+<table>
+<tr><td style="width:150px"><span class="tag t-est">Established</span></td><td>Recorded by an instrument, a log or a laboratory and corroborated: radar returns, the Inmarsat signalling log, part numbers on recovered debris, search coverage maps.</td></tr>
+<tr><td><span class="tag t-inf">Inferred</span></td><td>Not observed, but follows from physics and the data with broad agreement among the official investigation and independent analysts: that the aircraft flew south, that fuel ran out around 00:17 UTC, roughly where it hit the water.</td></tr>
+<tr><td><span class="tag t-con">Contested</span></td><td>Genuinely disputed among competent people, or asserted by one analyst against the field: who was flying and why, whether the ending was a dive or a glide, and every specific crash coordinate.</td></tr>
+</table>
+<p class="note">One thing has never been established: <b>why.</b> The Malaysian investigation's own conclusion in 2018 was that it could not determine the cause, and that the answer only becomes conclusive if the wreckage is found.</p>
+</section>
+
+<section id="flight">
+<div class="num">01 — The flight</div>
+<h2>A routine red-eye to Beijing</h2>
+<div class="cols">
+<div>
+<h4>The aircraft</h4>
+<p>A Boeing 777-2H6ER, registration <b>9M-MRO</b>, serial 28420 — the 404th 777 built. First flight 14 May 2002, delivered to Malaysia Airlines 31 May 2002, powered by two Rolls-Royce Trent 892 engines. It had flown 53,471.6 hours over 7,526 cycles and was compliant with all applicable airworthiness directives. It had never been in a serious accident. The 777 at that point had one of the best safety records of any airliner ever built.</p>
+<h4>The people</h4>
+<p>227 passengers and 12 crew, 14 nationalities. 152 were Chinese nationals, 38 Malaysian. In command was Captain <b>Zaharie Ahmad Shah</b>, 53, with over 18,000 flying hours. First Officer <b>Fariq Abdul Hamid</b>, 27, was newly released to line flying on the 777. Two passengers boarded on stolen Austrian and Italian passports; they were traced, identified as Iranian men seeking asylum in Europe, and ruled out as a factor.</p>
+</div>
+<div>
+<h4>The cargo</h4>
+<p>The manifest, released with the preliminary report in May 2014, listed <b>4,566 kg of fresh mangosteens</b> bound for Beijing and a <b>2,453 kg consignment from a freight forwarder beside Penang airport</b> that included lithium-ion batteries, declared as non-dangerous goods and compliant with ICAO and IATA rules. Families later pressed for a fuller manifest, arguing the released version was incomplete. The battery shipment is the factual anchor of every "cargo fire" theory; it is also the reason the investigation examined, and could not substantiate, that scenario.</p>
+<h4>The departure</h4>
+<p>Pushback at 16:27 UTC, takeoff clearance 16:40:37, airborne from Kuala Lumpur runway 32R at <b>16:42 UTC</b> (00:42 local, 8 March). Climbing to FL350, tracking northeast across the Gulf of Thailand toward waypoint IGARI on the boundary between Malaysian and Vietnamese airspace. Fuel on board was sufficient for roughly 7½ hours of flight.</p>
+</div>
+</div>
+<p class="note">All times in this dossier are <b>UTC</b>. Malaysian local time is UTC+8 — add eight hours. The aircraft took off on 7 March UTC and on 8 March local, which is why both dates appear in the literature.</p>
+</section>
+
+<section id="timeline">
+<div class="num">02 — The night</div>
+<h2>Minute by minute</h2>
+<p class="lede">Everything up to 18:22 UTC was watched by instruments. Everything after it was reconstructed from seven automated satellite handshakes.</p>
+
+<table>
+<tr><th style="width:92px">UTC</th><th>Event</th><th style="width:108px">Basis</th></tr>
+<tr><td class="t">16:42</td><td>MH370 departs Kuala Lumpur, runway 32R, bound for Beijing.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:01:17</td><td>Crew report maintaining FL350.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:07</td><td><b>Last ACARS transmission.</b> The next scheduled report, at 17:37, never arrives — the system was disabled or ceased functioning in between.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:19:30</td><td><b>Last voice contact</b>, as the flight is handed to Vietnamese control: <i>"Good night Malaysian three seven zero."</i> Nothing in the tone or wording was abnormal.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:20:31</td><td>MH370 passes waypoint <b>IGARI</b>, on the Malaysia–Vietnam airspace boundary.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:20:36</td><td><b>The transponder stops.</b> The Mode S symbol is no longer detected. 37 seconds after passing the handover point — the single least-observed moment in the entire flight path, by design or by chance.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:21:13</td><td>The radar symbol drops from the civil display, 3.2 nm past IGARI.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:22–17:25</td><td><b>The turn back.</b> Primary (skin-paint) radar shows a target make a turn to the right, then a long left turn of about 180°, tracking back across the Malay Peninsula.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">~17:37</td><td>Expected ACARS report does not arrive. Vietnamese control queries Kuala Lumpur at 17:39.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">~17:52</td><td>The aircraft passes south of <b>Penang</b>. The first officer's mobile phone briefly registers with a tower — evidence the aircraft was at normal cruise altitudes and intact, and that at least one person's handset was powered on.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">17:52–18:22</td><td>The target tracks northwest up the <b>Strait of Malacca</b>, past Pulau Perak, along the airway toward waypoints VAMPI and MEKAR, at roughly 500 knots ground speed.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">18:22:12</td><td><b>Last radar contact ever.</b> About 10 nm beyond waypoint MEKAR, roughly 200 nm northwest of Penang, near 6.6°N 96.3°E. No radar anywhere on Earth records the aircraft again. India later said its radars in the area were not operating.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">18:25:27</td><td><b>The satellite terminal logs back on.</b> After roughly an hour of silence, the aircraft's SATCOM sends a log-on request — the behaviour of a unit that lost power and has been re-energised. This produces <b>Arc 1</b> and is the hinge of the whole investigation: without it, MH370 vanishes at 18:22 forever.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">18:39:55</td><td>Malaysia Airlines ground staff place a <b>satellite phone call</b>. It is not answered, but the signalling leaves usable Doppler data. Most reconstructions put the turn south at roughly this time.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">19:41:03</td><td>Hourly handshake — <b>Arc 2</b>.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">20:41:05</td><td>Handshake — <b>Arc 3</b>. The ring is now expanding: the aircraft is flying away from the satellite's ground track.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">21:41:24</td><td>Handshake — <b>Arc 4</b>.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">22:41:19</td><td>Handshake — <b>Arc 5</b>.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">23:14</td><td>Second unanswered ground-to-air satellite phone call.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">00:11:00</td><td>Handshake — <b>Arc 6</b>. The last full hourly handshake.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">~00:17</td><td><b>Fuel exhaustion.</b> Not observed — inferred from the fact that the satellite terminal reboots, and from the known ~3 min 40 s delay between engine flame-out and the auxiliary power unit bringing the SATCOM back online.</td><td><span class="tag t-inf">Inf</span></td></tr>
+<tr><td class="t">00:19:29</td><td><b>Second log-on request</b> — <b>Arc 7</b>, the famous seventh arc. The APU has restarted the terminal.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">00:19:37</td><td><b>The final transmission.</b> Eight seconds later. The Doppler values in these last two messages are the only direct evidence of what the aircraft was doing at the end — and they say it was descending fast, and accelerating downward.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">01:15</td><td>A scheduled handshake request goes unanswered. The aircraft is gone.</td><td><span class="tag t-est">Est</span></td></tr>
+<tr><td class="t">00:41 (+1 day)</td><td>MH370 was due to land in Beijing. Malaysia declares an emergency phase at 01:30 — more than four hours after the loss of contact. The 2018 report found air traffic control in both Malaysia and Vietnam failed to follow standard alerting procedure; Malaysia's civil aviation chief resigned on the day of publication.</td><td><span class="tag t-est">Est</span></td></tr>
+</table>
+</section>
+
+<section id="track">
+<div class="num">03 — The geography</div>
+<h2>What was seen, and what was deduced</h2>
+<p class="lede">The solid line below is radar. The dashed line is arithmetic. The gap between them is the mystery.</p>
+
+<figure>
+<svg viewBox="0 0 820 800" role="img" aria-label="Map of the Malay Peninsula, Strait of Malacca and southern Indian Ocean showing MH370's radar track, the inferred southern path, and the 7th arc">
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0a1824"/><stop offset="1" stop-color="#081320"/></linearGradient>
+<marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#f0a04b"/></marker>
+</defs>
+<rect width="820" height="800" fill="url(#sea)"/>
+<g stroke="#15283a" stroke-width="1">
+<path d="M0,0V800M164,0V800M328,0V800M492,0V800M656,0V800M820,0V800"/>
+<path d="M0,0H820M0,184.6H820M0,338.5H820M0,492.3H820M0,646.2H820M0,800H820"/>
+</g>
+<g fill="#3d5468" font-size="10" font-family="ui-monospace,monospace">
+<text x="6" y="188">0°</text><text x="6" y="342">10°S</text><text x="6" y="496">20°S</text><text x="6" y="650">30°S</text><text x="6" y="796">40°S</text>
+<text x="168" y="794">90°E</text><text x="332" y="794">95°E</text><text x="496" y="794">100°E</text><text x="660" y="794">105°E</text>
+</g>
+<g fill="#16283a" stroke="#27455e" stroke-width="1">
+<path d="M490,103 L507,123 L534,169 L608,192 L630,195 L610,149 L574,104 L541,81 Z"/>
+<path d="M335,25 L427,0 L820,0 L820,70 L700,120 L640,160 L480,60 Z" opacity=".55"/>
+<path d="M334,20 L430,66 L502,119 L557,160 L620,199 L669,245 L623,245 L554,202 L481,141 L411,78 L324,45 Z"/>
+<path d="M673,297 L820,283 L820,320 L676,311 Z"/>
+<path d="M820,520 L820,800 L735,800 L700,700 L760,560 Z" opacity=".9"/>
+</g>
+<g fill="#4a6881" font-size="11" font-style="italic">
+<text x="545" y="150">MALAYSIA</text>
+<text x="420" y="110">THAILAND</text>
+<text x="378" y="196">SUMATRA</text>
+<text x="700" y="310">JAVA</text>
+<text x="745" y="700">AUSTRALIA</text>
+<text x="120" y="420">I N D I A N</text><text x="120" y="446">O C E A N</text>
+</g>
+
+<path d="M809,185 L795,262 L766,339 L750,369 L722,415 L654,492 L622,523 L564,569 L518,600 L436,646 L371,677 L289,711 L205,739 L90,769 L31,785" fill="none" stroke="#4db6e8" stroke-width="3"/>
+<path d="M784,0 L794,31 L809,108 L809,185" fill="none" stroke="#4db6e8" stroke-width="2" stroke-dasharray="5 5" opacity=".45"/>
+<text x="700" y="100" fill="#4db6e8" font-size="11" opacity=".6">northern branch</text>
+<text x="700" y="116" fill="#4db6e8" font-size="11" opacity=".6">— excluded by Doppler</text>
+<text x="330" y="755" fill="#4db6e8" font-size="13" font-weight="700">THE 7th ARC</text>
+<text x="330" y="772" fill="#4db6e8" font-size="11" opacity=".8">last contact, 00:19 UTC</text>
+
+<path d="M548,142 L566,90 L600,79 L609,78" fill="none" stroke="#5ec98a" stroke-width="2.5"/>
+<path d="M609,78 L622,86 L625,101 L612,110 L590,100 L566,95 L520,100 L501,103 L458,97 L410,88 L375,84 L372,83" fill="none" stroke="#5ec98a" stroke-width="3"/>
+<path d="M372,83 L358,86 L340,82 L329,76" fill="none" stroke="#f0a04b" stroke-width="2" stroke-dasharray="2 4"/>
+<path d="M329,76 Q318,88 322,110 L300,711" fill="none" stroke="#f0a04b" stroke-width="2.5" stroke-dasharray="9 6" marker-end="url(#ar)"/>
+
+<g fill="#fff" font-size="11">
+<circle cx="548" cy="142" r="4" fill="#5ec98a"/><text x="556" y="146">KLIA · 16:42 takeoff</text>
+<circle cx="609" cy="78" r="4" fill="#5ec98a"/><text x="617" y="68">IGARI · 17:20 transponder off</text>
+<circle cx="501" cy="103" r="3.5" fill="#5ec98a"/><text x="470" y="128" text-anchor="end">Penang 17:52</text>
+<circle cx="372" cy="83" r="5" fill="#e8604d" stroke="#fff" stroke-width="1.5"/><text x="360" y="60" text-anchor="end" fill="#e8604d" font-weight="700">18:22:12</text><text x="360" y="74" text-anchor="end" fill="#e8604d">LAST RADAR</text>
+<circle cx="327" cy="88" r="4" fill="#f0a04b"/><text x="246" y="104" fill="#f0a04b">18:25 log-on</text>
+<circle cx="300" cy="711" r="6" fill="#e8604d" stroke="#fff" stroke-width="1.5"/>
+<text x="292" y="700" text-anchor="end" fill="#fff" font-weight="700">00:19 — fuel gone</text>
+<text x="292" y="714" text-anchor="end" fill="#92a8bd">34.2°S 93.8°E (best estimate)</text>
+</g>
+<rect x="258" y="686" width="86" height="52" fill="none" stroke="#e8604d" stroke-width="1.5" stroke-dasharray="4 3" opacity=".8"/>
+<g font-size="11">
+<rect x="520" y="620" width="286" height="96" rx="7" fill="#0b1521" stroke="#1e3448"/>
+<line x1="534" y1="641" x2="564" y2="641" stroke="#5ec98a" stroke-width="3"/><text x="572" y="645" fill="#e6eef5">Primary radar — observed</text>
+<line x1="534" y1="663" x2="564" y2="663" stroke="#f0a04b" stroke-width="2" stroke-dasharray="2 4"/><text x="572" y="667" fill="#e6eef5">Radar gap, 18:22–18:40</text>
+<line x1="534" y1="685" x2="564" y2="685" stroke="#f0a04b" stroke-width="2.5" stroke-dasharray="9 6"/><text x="572" y="689" fill="#e6eef5">Reconstructed from satellite data</text>
+<line x1="534" y1="707" x2="564" y2="707" stroke="#4db6e8" stroke-width="3"/><text x="572" y="711" fill="#e6eef5">7th arc — ring of possible positions</text>
+</g>
+</svg>
+<figcaption><b>Coastlines are stylised; the 7th arc is computed</b> from the published final burst timing value and reproduces the widely cited crossing at 34.2°S 93.8°E. Note the arc's shape: it is a circle drawn around a satellite parked over the equator at 64.5°E, so it folds back on itself near the equator. That fold is why the data on its own allowed <i>two</i> corridors — one running up toward Central Asia, one down into the empty southern ocean.</figcaption>
+</figure>
+
+<h3>The 40 minutes nobody can see</h3>
+<p>Between the last radar return at 18:22 and the satellite log-on at 18:25 there is no positional data at all, and between 18:25 and the 19:41 handshake there is only one ring. Every reconstruction of the turn south — where it happened, when, whether the aircraft held a holding pattern first — is modelling, not observation. This is the hinge the arguments turn on, and it is genuinely open.</p>
+</section>
+
+<section id="satellite">
+<div class="num">04 — The instrument</div>
+<h2>How a telephone bill found an airliner</h2>
+<p class="lede">MH370 was not tracked. It was billed. The Inmarsat ground station in Perth kept logging the handshake messages that keep a satellite terminal registered, and those log entries carry two numbers nobody designed for navigation.</p>
+
+<h3>BTO — the ring</h3>
+<p><b>Burst Timing Offset</b> is how long the ground station waited for a reply, measured in microseconds. Radio travels at a known speed, so the delay is a distance: aircraft-to-satellite range. One number, one distance, no direction. That puts the aircraft somewhere on a circle drawn on the Earth's surface.</p>
+
+<figure>
+<svg viewBox="0 0 820 400" role="img" aria-label="Diagram showing how burst timing offset converts a signal delay into a ring of possible aircraft positions">
+<rect width="820" height="400" fill="#0b1521"/>
+<g transform="translate(0,0)">
+<circle cx="200" cy="560" r="330" fill="#13283c" stroke="#2a4a66" stroke-width="1.5"/>
+<circle cx="200" cy="60" r="9" fill="#f0a04b"/>
+<text x="200" y="42" fill="#f0a04b" font-size="12" text-anchor="middle" font-weight="700">SATELLITE</text>
+<text x="200" y="26" fill="#6b8299" font-size="10.5" text-anchor="middle">Inmarsat 3-F1, 35,800 km up</text>
+<line x1="200" y1="69" x2="200" y2="230" stroke="#2a4a66" stroke-dasharray="4 4"/>
+<path d="M200,69 L95,245" stroke="#4db6e8" stroke-width="2"/>
+<path d="M200,69 L305,245" stroke="#4db6e8" stroke-width="2"/>
+<g fill="#4db6e8"><circle cx="95" cy="245" r="5"/><circle cx="305" cy="245" r="5"/></g>
+<path d="M95,245 A 150 44 0 0 0 305,245" fill="none" stroke="#4db6e8" stroke-width="2.5"/>
+<path d="M95,245 A 150 44 0 0 1 305,245" fill="none" stroke="#4db6e8" stroke-width="2.5" stroke-dasharray="5 4" opacity=".55"/>
+<text x="200" y="300" fill="#4db6e8" font-size="12" text-anchor="middle" font-weight="700">ring of equal range</text>
+<text x="200" y="318" fill="#92a8bd" font-size="11" text-anchor="middle">every point on it fits the data equally</text>
+<text x="200" y="208" fill="#6b8299" font-size="11" text-anchor="middle">37,857 km slant range</text>
+<text x="200" y="366" fill="#6b8299" font-size="11" text-anchor="middle" font-style="italic">one number → a circle, not a point</text>
+</g>
+<line x1="420" y1="30" x2="420" y2="370" stroke="#1e3448"/>
+<g transform="translate(450,0)">
+<text x="170" y="40" fill="#fff" font-size="13" text-anchor="middle" font-weight="700">Seven rings, seven hours</text>
+<circle cx="170" cy="215" r="6" fill="#f0a04b"/><text x="170" y="200" fill="#f0a04b" font-size="10" text-anchor="middle">sat. subpoint</text>
+<g fill="none" stroke="#4db6e8">
+<circle cx="170" cy="215" r="42" stroke-width="1" opacity=".3"/>
+<circle cx="170" cy="215" r="52" stroke-width="1" opacity=".35"/>
+<circle cx="170" cy="215" r="57" stroke-width="1" opacity=".4"/>
+<circle cx="170" cy="215" r="70" stroke-width="1" opacity=".5"/>
+<circle cx="170" cy="215" r="95" stroke-width="1.4" opacity=".65"/>
+<circle cx="170" cy="215" r="128" stroke-width="2.6"/>
+</g>
+<g fill="#92a8bd" font-size="10" font-family="ui-monospace,monospace">
+<text x="216" y="218">19:41</text><text x="226" y="232">20:41</text><text x="232" y="247">21:41</text><text x="245" y="262">22:41</text><text x="270" y="282">00:11</text>
+</g>
+<text x="170" y="358" fill="#4db6e8" font-size="11.5" text-anchor="middle" font-weight="700">00:19 — the 7th arc</text>
+<text x="170" y="376" fill="#6b8299" font-size="10.5" text-anchor="middle">rings shrink, then steadily widen: it flew away</text>
+</g>
+</svg>
+<figcaption>Schematic. The real rings are enormous — thousands of kilometres across — and the aircraft's position on each one is unconstrained by timing alone. What <b>is</b> constrained, and powerfully, is the sequence: the rings widen steadily after 19:41, which means a sustained, roughly straight, high-speed departure from the satellite's footprint centre. That rules out loitering, circling, and most of the "it landed somewhere" scenarios.</figcaption>
+</figure>
+
+<h3>BFO — the direction</h3>
+<p><b>Burst Frequency Offset</b> is the leftover Doppler shift. The aircraft's terminal corrects for its own motion using its navigation system, and the ground station corrects for the satellite's — but the corrections are imperfect, and the residue encodes relative velocity. Crucially, Inmarsat 3-F1 was in a slightly <i>inclined</i> orbit: it drifted north and south through the day rather than sitting perfectly still. That wobble is what broke the north–south tie. An aircraft flying north and an aircraft flying south leave measurably different frequency fingerprints against a moving satellite.</p>
+
+<figure>
+<svg viewBox="0 0 820 300" role="img" aria-label="Diagram showing how Doppler frequency offset distinguishes a northern from a southern flight path">
+<rect width="820" height="300" fill="#0b1521"/>
+<g transform="translate(410,150)">
+<circle r="12" fill="#f0a04b"/><text y="-26" fill="#f0a04b" font-size="11" text-anchor="middle" font-weight="700">SATELLITE</text>
+<path d="M0,-18 L0,-44 M-6,-38 L0,-46 L6,-38" stroke="#f0a04b" fill="none" stroke-width="1.5"/>
+<path d="M0,18 L0,44 M-6,38 L0,46 L6,38" stroke="#f0a04b" fill="none" stroke-width="1.5"/>
+<text x="16" y="4" fill="#6b8299" font-size="10">drifts N–S</text>
+</g>
+<g>
+<path d="M330,120 L120,40" stroke="#6b8299" stroke-width="2" stroke-dasharray="7 5"/>
+<circle cx="120" cy="40" r="7" fill="#6b8299"/>
+<text x="120" y="24" fill="#92a8bd" font-size="12" text-anchor="middle" font-weight="700">NORTH route</text>
+<text x="120" y="70" fill="#6b8299" font-size="11" text-anchor="middle">Doppler residue predicted:</text>
+<text x="120" y="86" fill="#e8604d" font-size="12" text-anchor="middle" font-weight="700">does not match the log</text>
+<path d="M330,180 L120,262" stroke="#4db6e8" stroke-width="2.5"/>
+<circle cx="120" cy="262" r="7" fill="#4db6e8"/>
+<text x="120" y="290" fill="#4db6e8" font-size="12" text-anchor="middle" font-weight="700">SOUTH route</text>
+<text x="120" y="234" fill="#6b8299" font-size="11" text-anchor="middle">Doppler residue predicted:</text>
+<text x="120" y="218" fill="#5ec98a" font-size="12" text-anchor="middle" font-weight="700">matches all six handshakes</text>
+</g>
+<g transform="translate(520,60)">
+<text x="0" y="0" fill="#fff" font-size="12" font-weight="700">What the BFO cannot do</text>
+<text x="0" y="24" fill="#92a8bd" font-size="11.5">It gives relative speed, not position. It cannot</text>
+<text x="0" y="42" fill="#92a8bd" font-size="11.5">tell you a latitude. It picks the hemisphere;</text>
+<text x="0" y="60" fill="#92a8bd" font-size="11.5">the timing data picks the ring; and the fuel</text>
+<text x="0" y="78" fill="#92a8bd" font-size="11.5">load picks roughly how far along it you look.</text>
+<text x="0" y="110" fill="#f0a04b" font-size="11.5">The last two readings, eight seconds apart,</text>
+<text x="0" y="128" fill="#f0a04b" font-size="11.5">are the exception: they measure vertical</text>
+<text x="0" y="146" fill="#f0a04b" font-size="11.5">speed directly — and they are very large.</text>
+</g>
+</svg>
+<figcaption>This is the step that redirected the entire search from the South China Sea to an ocean 6,000 km away, eight days after the aircraft vanished. It was reviewed by a working group spanning Inmarsat, Boeing, Thales, the US NTSB, the UK AAIB and Australia's Defence Science and Technology Group, and independently reproduced by outside analysts from the raw log Malaysia published on 27 May 2014.</figcaption>
+</figure>
+
+<h3>The seven handshakes</h3>
+<table>
+<tr><th style="width:84px">UTC</th><th style="width:72px">Arc</th><th style="width:96px">BTO (µs)</th><th>What it was</th></tr>
+<tr><td class="t">18:25:27</td><td class="t">1</td><td class="t">17,120</td><td>Log-on request — the terminal powering back up after about an hour down</td></tr>
+<tr><td class="t">19:41:03</td><td class="t">2</td><td class="t">11,500</td><td>Hourly handshake. Closest approach to the satellite subpoint</td></tr>
+<tr><td class="t">20:41:05</td><td class="t">3</td><td class="t">11,740</td><td>Hourly handshake — the ring begins to widen</td></tr>
+<tr><td class="t">21:41:24</td><td class="t">4</td><td class="t">12,780</td><td>Hourly handshake</td></tr>
+<tr><td class="t">22:41:19</td><td class="t">5</td><td class="t">14,540</td><td>Hourly handshake</td></tr>
+<tr><td class="t">00:11:00</td><td class="t">6</td><td class="t">18,040</td><td>Hourly handshake — the last one the aircraft answers normally</td></tr>
+<tr><td class="t">00:19:29</td><td class="t">7</td><td class="t">18,400</td><td><b>Log-on request.</b> The terminal rebooting a second time — the signature of total electrical loss and APU restart</td></tr>
+</table>
+<p class="note">Timing values as published in the Inmarsat signalling log and reproduced across the technical literature. The arcs drawn on the maps in this dossier are reconstructed from them using an approximated satellite position, and are accurate to within a fraction of a degree — good enough to read, not good enough to navigate by.</p>
+</section>
+
+<section id="end">
+<div class="num">05 — The last eight minutes</div>
+<h2>Out of fuel, out of altitude</h2>
+<p class="lede">Between 00:11 and 00:19 the aircraft ran its tanks dry. We know this because its electronics died and then came back.</p>
+
+<figure>
+<svg viewBox="0 0 820 400" role="img" aria-label="Diagram of the final minutes: fuel exhaustion, electrical loss, APU restart, satellite log-on and steep descent">
+<rect width="820" height="400" fill="#0b1521"/>
+<g stroke="#1e3448"><path d="M60,300H780"/></g>
+<g fill="#3d5468" font-size="10" font-family="ui-monospace,monospace">
+<text x="60" y="320">00:11</text><text x="236" y="320">00:13</text><text x="412" y="320">00:15</text><text x="588" y="320">00:17</text><text x="740" y="320">00:19</text>
+</g>
+<path d="M60,70 L380,70 L470,74" fill="none" stroke="#5ec98a" stroke-width="3"/>
+<text x="90" y="58" fill="#5ec98a" font-size="12" font-weight="700">cruise, ~FL350</text>
+<g>
+<line x1="470" y1="40" x2="470" y2="300" stroke="#f0a04b" stroke-dasharray="4 4"/>
+<text x="476" y="56" fill="#f0a04b" font-size="11.5" font-weight="700">~00:15 first engine flames out</text>
+<text x="476" y="72" fill="#6b8299" font-size="10.5">asymmetric thrust, autopilot still holding</text>
+</g>
+<g>
+<line x1="588" y1="40" x2="588" y2="300" stroke="#e8604d" stroke-dasharray="4 4"/>
+<text x="594" y="104" fill="#e8604d" font-size="11.5" font-weight="700">~00:17 second engine flames out</text>
+<text x="594" y="120" fill="#6b8299" font-size="10.5">autopilot drops out · electrical power lost</text>
+</g>
+<path d="M470,74 Q540,82 588,100" fill="none" stroke="#f0a04b" stroke-width="3"/>
+<path d="M588,100 Q640,112 668,140 Q700,180 716,238 Q726,276 730,300" fill="none" stroke="#e8604d" stroke-width="3.5"/>
+<g>
+<circle cx="730" cy="243" r="6" fill="#fff"/>
+<text x="722" y="204" fill="#fff" font-size="11.5" text-anchor="end" font-weight="700">00:19:29 log-on</text>
+<text x="722" y="220" fill="#92a8bd" font-size="10.5" text-anchor="end">APU has restarted the SATCOM</text>
+<circle cx="737" cy="272" r="6" fill="#e8604d"/>
+<text x="729" y="268" fill="#e8604d" font-size="11.5" text-anchor="end" font-weight="700">00:19:37 last transmission</text>
+<text x="729" y="284" fill="#92a8bd" font-size="10.5" text-anchor="end">descending ~0.7 g, and accelerating</text>
+</g>
+<g transform="translate(60,344)">
+<text x="0" y="0" fill="#92a8bd" font-size="11.5">The 3 min 40 s between flame-out and satellite log-on is a known aircraft behaviour — it is how long the APU takes to</text>
+<text x="0" y="18" fill="#92a8bd" font-size="11.5">spin up and re-energise the terminal. Running that clock backwards from 00:19:29 is how the ~00:17 fuel exhaustion time is derived.</text>
+</g>
+<rect x="60" y="150" width="300" height="130" rx="8" fill="#101e2c" stroke="#1e3448"/>
+<text x="76" y="174" fill="#fff" font-size="12" font-weight="700">Then what — dive, or glide?</text>
+<text x="76" y="196" fill="#92a8bd" font-size="11">The final Doppler pair implies a descent rate of</text>
+<text x="76" y="212" fill="#92a8bd" font-size="11">thousands of feet per minute, steepening. If nobody</text>
+<text x="76" y="228" fill="#92a8bd" font-size="11">touched the controls, impact follows within minutes,</text>
+<text x="76" y="244" fill="#92a8bd" font-size="11">close to the arc. If someone pulled out and glided,</text>
+<text x="76" y="260" fill="#f0a04b" font-size="11">the aircraft could be up to ~110 km further out.</text>
+</svg>
+<figcaption>The dive-versus-glide question is the single biggest driver of search area size, and it is unresolved. Australia's analysis concluded the aircraft was in a high and increasing rate of descent and most likely entered the water near the arc, having gone through phugoid oscillations without a pilot. A minority of analysts, including some experienced accident investigators, argue the final values are unreliable because they came from a terminal that had just rebooted — and that a controlled glide is possible. Current search areas hedge by extending outward from the arc.</figcaption>
+</figure>
+
+<h3>What the wreckage itself says about the ending</h3>
+<p>Two pieces carry real forensic weight. The right outboard flap recovered on Pemba Island was examined by Australia's transport safety bureau, which concluded it was most likely <b>retracted</b> when it separated. A pilot ditching deliberately extends flaps. That finding argues against a controlled water landing — and against the whole family of "soft ditching" theories. The flaperon's hinge fittings were broken and roughly a third of its surface was gone; the French laboratory's view was that it was still attached to the wing when it struck the water, though it framed this as a hypothesis rather than a finding. Cabin interior pieces show the aircraft broke up, but nothing in the examined debris indicated an explosion, and much of the composite material failed in tension rather than being crushed.</p>
+</section>
+
+<section id="debris">
+<div class="num">06 — The evidence that came back</div>
+<h2>27 pieces, three of them certain</h2>
+<p class="lede">The ocean returned a scattering of a 777 to the beaches of Africa and the western Indian Ocean over eighteen months. Nothing from the fuselage interior structure, no seats, no recorders, no remains.</p>
+
+<figure>
+<svg viewBox="0 0 900 520" role="img" aria-label="Map of the Indian Ocean showing where MH370 debris washed ashore and the drift path from the seventh arc">
+<rect width="900" height="520" fill="#081320"/>
+<g fill="#16283a" stroke="#27455e" stroke-width="1">
+<path d="M0,0 H117 L153,0 L171,25 L207,29 L279,29 L279,42 L216,92 L198,125 L180,150 L185,175 L185,208 L135,300 L117,342 L99,363 L81,383 L45,410 L18,417 L0,422 Z"/>
+<path d="M209,225 L266,254 L275,275 L248,333 L227,338 L211,304 L212,258 Z"/>
+<path d="M441,0 L477,0 L486,17 L504,50 L518,67 L523,58 L513,42 L500,17 L441,0 Z" opacity=".7"/>
+<path d="M441,0 L477,0 L486,17 L504,50 L523,58 L525,75 L504,84 L477,67 L441,25 Z" opacity=".6"/>
+<path d="M837,183 L846,217 L860,275 L880,292 L900,288 L900,33 L882,54 L855,133 Z" opacity=".9"/>
+<path d="M677,78 L702,92 L720,117 L738,150 L774,175 L765,183 L720,158 L693,117 L672,88 Z" opacity=".8"/>
+</g>
+<g fill="#44617a" font-size="11" font-style="italic">
+<text x="60" y="190">AFRICA</text><text x="222" y="290">MADAGASCAR</text><text x="862" y="250">AUSTRALIA</text>
+<text x="690" y="130">SUMATRA</text><text x="470" y="30">INDIA</text>
+<text x="400" y="470">S O U T H E R N   I N D I A N   O C E A N</text>
+</g>
+<g stroke="#2d6b8c" fill="none" stroke-width="1.5" opacity=".55" stroke-dasharray="6 6">
+<path d="M640,300 Q500,235 360,215 Q300,208 250,222"/>
+<path d="M650,330 Q520,290 400,280 Q320,275 270,292"/>
+<path d="M660,360 Q540,350 430,346 Q340,344 250,330"/>
+</g>
+<text x="440" y="236" fill="#2d8cb5" font-size="11" font-style="italic">South Equatorial Current — westward drift</text>
+<g>
+<circle cx="664" cy="410" r="8" fill="#e8604d" stroke="#fff" stroke-width="2"/>
+<text x="664" y="440" fill="#fff" font-size="12" text-anchor="middle" font-weight="700">7th arc impact zone</text>
+<text x="664" y="456" fill="#92a8bd" font-size="11" text-anchor="middle">March 2014</text>
+<path d="M655,402 Q560,340 450,300 Q380,278 345,300" fill="none" stroke="#f0a04b" stroke-width="2.5"/>
+<text x="470" y="330" fill="#f0a04b" font-size="11" font-weight="700" transform="rotate(-14 470 330)">17 months to Réunion</text>
+</g>
+<g font-size="11">
+<circle cx="320" cy="301" r="6" fill="#5ec98a" stroke="#fff" stroke-width="1.5"/><text x="332" y="305" fill="#fff" font-weight="700">Réunion</text><text x="332" y="319" fill="#92a8bd">flaperon · Jul 2015 · CONFIRMED</text>
+<circle cx="338" cy="293" r="6" fill="#5ec98a" stroke="#fff" stroke-width="1.5"/><text x="348" y="276" fill="#fff" font-weight="700">Mauritius</text><text x="348" y="262" fill="#92a8bd">left outboard flap · May 2016 · CONFIRMED</text>
+<circle cx="178" cy="168" r="6" fill="#5ec98a" stroke="#fff" stroke-width="1.5"/><text x="190" y="164" fill="#fff" font-weight="700">Pemba I., Tanzania</text><text x="190" y="178" fill="#92a8bd">right outboard flap · Jun 2016 · CONFIRMED</text>
+<circle cx="138" cy="308" r="5" fill="#f0a04b"/><text x="98" y="312" fill="#f0a04b" text-anchor="end">Mozambique ×6</text>
+<circle cx="269" cy="266" r="5" fill="#f0a04b"/><text x="279" y="252" fill="#f0a04b">Madagascar ×10</text>
+<circle cx="19" cy="410" r="5" fill="#f0a04b"/><text x="30" y="404" fill="#f0a04b">South Africa ×5</text>
+<circle cx="391" cy="289" r="5" fill="#f0a04b"/><text x="401" y="293" fill="#f0a04b">Rodrigues</text>
+</g>
+</svg>
+<figcaption>Simplified coastlines. The pattern is itself evidence: everything came ashore on the <b>western</b> side of the Indian Ocean, carried by the South Equatorial Current, and nothing ever washed up in Australia, Indonesia or the eastern basin. That one-sidedness is consistent with an origin in the southern Indian Ocean and with nowhere else.</figcaption>
+</figure>
+
+<h3>The catalogue</h3>
+<table>
+<tr><th style="width:110px">Found</th><th>Part</th><th>Where</th><th style="width:96px">Status</th></tr>
+<tr><td class="t">29 Jul 2015</td><td><b>Right flaperon</b></td><td>Saint-Denis, Réunion</td><td><span class="tag t-est">Confirmed</span></td></tr>
+<tr><td class="t">10 May 2016</td><td><b>Left outboard flap</b> (section)</td><td>Ilot Bernache, Mauritius</td><td><span class="tag t-est">Confirmed</span></td></tr>
+<tr><td class="t">20 Jun 2016</td><td><b>Right outboard flap</b></td><td>Pemba Island, Tanzania</td><td><span class="tag t-est">Confirmed</span></td></tr>
+<tr><td class="t">27 Dec 2015</td><td>Right wing No.7 flap support fairing</td><td>Daghatane Beach, Mozambique</td><td><span class="tag t-inf">Near certain</span></td></tr>
+<tr><td class="t">27 Feb 2016</td><td>Horizontal stabiliser panel ("NO STEP")</td><td>Vilankulo, Mozambique</td><td><span class="tag t-inf">Near certain</span></td></tr>
+<tr><td class="t">22 Mar 2016</td><td>Engine nose cowl segment (Rolls-Royce stencil)</td><td>Mossel Bay, South Africa</td><td><span class="tag t-inf">Near certain</span></td></tr>
+<tr><td class="t">30 Mar 2016</td><td>Door R1 stowage closet panel</td><td>Rodrigues Island, Mauritius</td><td><span class="tag t-inf">Near certain</span></td></tr>
+<tr><td class="t">24 Apr 2016</td><td>Right engine fan cowling</td><td>Chidenguele, Mozambique</td><td><span class="tag t-inf">Near certain</span></td></tr>
+<tr><td class="t">12 Jun 2016</td><td>Cabin interior panel</td><td>Antsiraka Beach, Madagascar</td><td><span class="tag t-inf">Near certain</span></td></tr>
+<tr><td class="t">26 Aug 2016</td><td>Right vertical stabiliser panel</td><td>Linga Linga, Mozambique</td><td><span class="tag t-inf">Near certain</span></td></tr>
+<tr><td class="t">2016–17</td><td>Nose landing gear door, aileron section, trailing-edge panels, seat-back trim around an in-flight entertainment screen, fairing tail cone, and others</td><td>Madagascar, Mauritius, Mozambique, South Africa</td><td><span class="tag t-inf">Likely ×10</span></td></tr>
+<tr><td class="t">2016</td><td>Assorted honeycomb and carbon-fibre fragments</td><td>Madagascar, South Africa</td><td><span class="tag t-con">Unidentifiable ×7</span></td></tr>
+</table>
+
+<h3>What drift modelling does with that</h3>
+<p>Run the currents backwards from a landing date and place, and you get a probability distribution over origins. The problem is that this inverse problem is badly conditioned — small differences in assumed windage (how much a floating object is pushed by wind rather than water) move the answer by thousands of kilometres. CSIRO, working for the Australian investigation, went as far as cutting down a real 777 flaperon to match the Réunion piece's damage and float-testing it at sea. Their work favoured roughly <b>32°S to 36°S</b> along the arc, with a specific best estimate near 35.6°S 92.8°E.</p>
+<p>A rival line of evidence comes from biology. The Réunion flaperon arrived encrusted with the goose barnacle <i>Lepas anatifera</i>. Barnacle shells lay down daily growth layers whose oxygen-isotope chemistry records water temperature, so a shell is a thermometer tape of its own journey. A 2023 study published in <i>AGU Advances</i> calibrated that relationship in the laboratory for the first time and reconstructed a partial drift path — one that sits <b>further north</b> than CSIRO's preferred band. The method is sound and the result is real, but it is partial: the largest and most informative barnacles on the flaperon have not been released for analysis by the French authorities holding them. Had they been, this would arguably be the sharpest pointer in the entire dataset.</p>
+<p class="note"><b>Why this tension matters.</b> Drift studies that lean on beach arrivals tend to point north of 32°S. Studies that lean on the satellite data and fuel modelling point to 34–36°S. Every search campaign since 2018 has been, in effect, an argument between those two families of evidence.</p>
+</section>
+
+<section id="search">
+<div class="num">07 — The hunt</div>
+<h2>Twelve years, a quarter of a million square kilometres</h2>
+
+<figure>
+<svg viewBox="0 0 760 680" role="img" aria-label="Map of the southern Indian Ocean showing the seventh arc and the areas searched in each campaign">
+<rect width="760" height="680" fill="#081320"/>
+<g stroke="#12222f" stroke-width="1">
+<path d="M58.5,0V680M204,0V680M350,0V680M496,0V680M642,0V680"/>
+<path d="M0,0H760M0,150H760M0,300H760M0,450H760M0,600H760"/>
+</g>
+<g fill="#33485c" font-size="10" font-family="ui-monospace,monospace">
+<text x="4" y="14">20°S</text><text x="4" y="164">25°S</text><text x="4" y="314">30°S</text><text x="4" y="464">35°S</text><text x="4" y="614">40°S</text>
+<text x="60" y="674">84°E</text><text x="206" y="674">89°E</text><text x="352" y="674">94°E</text><text x="498" y="674">99°E</text><text x="644" y="674">104°E</text>
+</g>
+<path d="M670,0 L641,60 L589,150 L548,210 L476,300 L417,360 L344,427 L270,480 L167,540 L114,570 L48,600" fill="none" stroke="#f0a04b" stroke-width="34" opacity=".16" stroke-linecap="round"/>
+<path d="M670,0 L641,60 L589,150 L548,210 L476,300 L417,360 L344,427 L270,480" fill="none" stroke="#e8604d" stroke-width="30" opacity=".18" stroke-linecap="round"/>
+<path d="M476,300 L417,360 L344,427 L270,480 L167,540 L114,570 L48,600" fill="none" stroke="#a98ae0" stroke-width="30" opacity=".14" stroke-linecap="round"/>
+<path d="M670,0 L641,60 L589,150 L548,210 L476,300 L417,360 L344,427 L270,480 L167,540 L114,570 L48,600" fill="none" stroke="#4db6e8" stroke-width="2.5"/>
+<text x="150" y="556" fill="#4db6e8" font-size="12" font-weight="700" transform="rotate(-25 150 556)">THE 7th ARC</text>
+
+<rect x="300" y="396" width="92" height="76" fill="none" stroke="#e8604d" stroke-width="2"/>
+<text x="396" y="408" fill="#e8604d" font-size="11" font-weight="700">2025–27 contract area</text>
+<text x="396" y="423" fill="#92a8bd" font-size="10.5">~15,000 km², about half done</text>
+
+<g font-size="11">
+<circle cx="344" cy="427" r="6" fill="#fff" stroke="#e8604d" stroke-width="2"/>
+<text x="334" y="446" fill="#fff" text-anchor="end" font-weight="700">34.2°S 93.8°E</text>
+<text x="334" y="460" fill="#92a8bd" text-anchor="end">most-favoured impact point</text>
+<circle cx="372" cy="431" r="5" fill="#5ec98a"/>
+<text x="384" y="470" fill="#5ec98a" font-weight="700">◀ Armada 86 05, 27 Dec 2026</text>
+<circle cx="316" cy="468" r="5" fill="#f0a04b"/>
+<text x="306" y="490" fill="#f0a04b" text-anchor="end">CSIRO drift best fit 35.6°S</text>
+<circle cx="524" cy="274" r="5" fill="#a98ae0"/>
+<text x="536" y="270" fill="#a98ae0">Godfrey / WSPR 29.1°S</text>
+<circle cx="534" cy="391" r="5" fill="#a98ae0"/>
+<text x="546" y="395" fill="#a98ae0">Lyne "Penang longitude" 33°S</text>
+<circle cx="205" cy="522" r="5" fill="#a98ae0"/>
+<text x="217" y="526" fill="#a98ae0">Ulich &amp; Bodin 37.4°S (2026)</text>
+</g>
+<g transform="translate(430,560)" font-size="11">
+<rect x="0" y="0" width="316" height="104" rx="7" fill="#0b1521" stroke="#1e3448"/>
+<line x1="14" y1="22" x2="44" y2="22" stroke="#e8604d" stroke-width="12" opacity=".35"/><text x="54" y="26" fill="#e6eef5">ATSB 2014–17 · 120,000 km²</text>
+<line x1="14" y1="46" x2="44" y2="46" stroke="#f0a04b" stroke-width="12" opacity=".3"/><text x="54" y="50" fill="#e6eef5">Ocean Infinity 2018 · 112,000 km²</text>
+<line x1="14" y1="70" x2="44" y2="70" stroke="#a98ae0" stroke-width="12" opacity=".3"/><text x="54" y="74" fill="#e6eef5">Ocean Infinity 2025–27 · in progress</text>
+<text x="14" y="94" fill="#6b8299">Coverage bands approximate; latitudes as published</text>
+</g>
+</svg>
+<figcaption>Depths here run to 4,000–6,000 m across terrain nobody had mapped before 2014. The search ran along and across <b>Broken Ridge</b>, a submerged plateau whose southern flank, the Diamantina Escarpment, drops more than 5,000 m into a trough. Some of the steepest ground was skipped or poorly covered on the first passes — which is precisely why parts of the "already searched" area are being searched again.</figcaption>
+</figure>
+
+<table>
+<tr><th style="width:132px">When</th><th>Who / what</th><th>Result</th></tr>
+<tr><td class="t">Mar–Apr 2014</td><td>Multinational air and surface search, coordinated by Australia. Several million km² of ocean surface.</td><td>Nothing. Acoustic "pings" detected in April were later judged not to be from the recorders.</td></tr>
+<tr><td class="t">Jun 2014 – Jan 2017</td><td><b>Bathymetric survey</b> — 710,000 km² of seabed mapped, most of it for the first time in human history.</td><td>A scientific windfall; it made the sonar search possible.</td></tr>
+<tr><td class="t">Oct 2014 – Jan 2017</td><td><b>ATSB-led underwater search</b>. Towed sonar and AUVs over <b>120,000 km²</b>, up to 2,800 km offshore.</td><td>Suspended 17 Jan 2017. No wreckage.</td></tr>
+<tr><td class="t">Jan – May 2018</td><td><b>Ocean Infinity</b>, first "no find, no fee" campaign, vessel <i>Seabed Constructor</i> with eight Hugin AUVs. <b>112,000+ km²</b>, immediately north of the old area, including Broken Ridge.</td><td>Ended 29 May 2018. No wreckage.</td></tr>
+<tr><td class="t">30 Jul 2018</td><td>Malaysia releases the 495-page <b>Safety Investigation Report</b>.</td><td>Cause undetermined. Unlawful interference could not be ruled out. Air traffic control failings documented.</td></tr>
+<tr><td class="t">25–28 Mar 2025</td><td>New contract signed 25 Mar 2025. Phase 1, vessel <i>Armada 78 06</i>.</td><td>Four days, then suspended for weather and prior commercial commitments.</td></tr>
+<tr><td class="t">31 Dec 2025 – 23 Jan 2026</td><td>Phase 2, vessel <i>Armada 86 05</i> with Hugin AUVs, working the southern side of the arc.</td><td>~7,571 km² over both phases. Concluded 8 Mar 2026 — the twelfth anniversary. No wreckage.</td></tr>
+<tr><td class="t">Jun 2026</td><td>Malaysian Cabinet approves a <b>12-month extension</b> to the agreement, through to mid-2027.</td><td>Roughly 7,429 km² of the contracted area left to cover.</td></tr>
+<tr><td class="t">6 Dec 2026 →</td><td><b>Running now.</b> <i>Armada 86 05</i> sailed from Singapore on 22 November, began scanning 6 December, resupplied at sea off Rottnest on 19 December, back on site 24 December. A cumulative 60 search days.</td><td><span class="tag t-est">Open</span></td></tr>
+</table>
+<p>Ocean Infinity's own summary of its 2025–26 effort was unusually candid about what a failed search is worth: across all its campaigns since 2018 the company has spent 151 days at sea and mapped more than 140,000 km² of seafloor, and its chief executive's point was that eliminating ground is itself a result — it tells everyone still working the problem where <i>not</i> to look.</p>
+</section>
+
+<section id="where">
+<div class="num">08 — The candidates</div>
+<h2>Six places people think it is</h2>
+<p class="lede">Every serious proposal sits on the 7th arc, because the timing data is very hard to argue with. They differ on <i>where</i> along it — which is to say, they differ about speed, altitude, whether anyone was conscious, and which drift model to trust.</p>
+
+<table>
+<tr><th style="width:128px">Location</th><th>Case for</th><th>Case against</th><th style="width:88px">Standing</th></tr>
+<tr>
+<td class="t">34.2°S 93.8°E<br><small>Ulich, Godfrey, Iannello &amp; Banks "UGIB" 2020</small></td>
+<td>Derived by fitting the satellite timing and Doppler data, fuel-burn modelling and autopilot behaviour simultaneously, assuming nobody touched the controls after 19:41. Reproduces all seven arcs with a constant-track path of about 186° true. The single most-scrutinised solution in the field, and the one the current contract is built around.</td>
+<td>Rests on the assumption of a ghost flight with no late manoeuvre. Nearby seabed has now been searched more than once without result. Drift studies using beach arrivals tend to prefer somewhere else.</td>
+<td><span class="tag t-inf">Leading</span></td>
+</tr>
+<tr>
+<td class="t">34.5°S 93.8°E<br><small>High-priority slope, Iannello 2023</small></td>
+<td>Immediately south of the above, on steep sloping terrain that earlier campaigns covered poorly or skipped. A wreck in a ravine on a 30° slope can be missed by sonar that would find it on a flat abyssal plain.</td>
+<td>A gap-filling hypothesis rather than an independent line of evidence — it says "look here again", not "it is here".</td>
+<td><span class="tag t-inf">Active</span></td>
+</tr>
+<tr>
+<td class="t">35.6°S 92.8°E<br><small>CSIRO / Griffin drift modelling</small></td>
+<td>The most physically grounded drift result available, validated against satellite-tracked drifting buoys and against open-ocean tests with a real cut-down 777 flaperon. Explains the Réunion arrival timing well.</td>
+<td>Windage uncertainty is large; the flaperon arrived earlier than early models predicted. The area has been searched.</td>
+<td><span class="tag t-inf">Strong</span></td>
+</tr>
+<tr>
+<td class="t">29.1°S 99.9°E<br><small>Godfrey, WSPR radio analysis</small></td>
+<td>Claims that weak-signal amateur radio propagation records from that night contain detectable disturbances caused by the aircraft crossing long-distance radio paths, yielding a track and a 30 km circle. Less than half of the proposed zone has been covered.</td>
+<td>Widely disputed. The signal-to-noise argument is contested by radio physicists, and the method has not been independently validated on a known aircraft. It is an extraordinary claim resting on an extremely faint effect.</td>
+<td><span class="tag t-con">Contested</span></td>
+</tr>
+<tr>
+<td class="t">33.0°S 100.3°E<br><small>Lyne, "Penang longitude hole"</small></td>
+<td>Argues the final Doppler values indicate a controlled eastward descent rather than a dive, and places the aircraft in a ~6,000 m depression on Broken Ridge where the latitude of Broken Ridge meets the longitude of Penang — framed as a deliberate concealment.</td>
+<td>Rejected by most of the technical community. It requires a numerological coincidence to be meaningful, posits an "8th arc" that the satellite data does not contain, and conflicts with the retracted-flap finding that argues against a controlled ditching.</td>
+<td><span class="tag t-con">Fringe</span></td>
+</tr>
+<tr>
+<td class="t">8.4°S 107.9°E<br><small>Anderson, hydroacoustic</small></td>
+<td>Proposes a site off Java based on underwater acoustic detections, on the far northern portion of the 7th arc where it crosses Indonesian waters. Its advocate argues it fits the timing data exactly, and barnacle thermal histories prefer warmer water than a far-southern site would give.</td>
+<td>Irreconcilable with the Doppler-derived southern track and with the fuel endurance required to reach the 7th arc there at that time. Never searched, and cheap to check — which is its main argument.</td>
+<td><span class="tag t-con">Outlier</span></td>
+</tr>
+</table>
+<p class="note">A seventh proposal appeared this month: a satellite-imagery analysis by Ulich and Bodin putting the arc crossing near <b>37.4°S</b>, well south of everything else. It is too new to have been tested, and the consensus view — including from the analysts whose own work the current search is based on — is that Ocean Infinity should finish the area it is in before chasing it.</p>
+</section>
+
+<section id="what">
+<div class="num">09 — The question nobody can answer</div>
+<h2>What actually happened aboard</h2>
+<p class="lede">The investigation would not name a cause. But the evidence constrains the possibilities far more tightly than the public debate suggests.</p>
+
+<div class="cols">
+<div class="card">
+<h4 style="margin-top:0">What the data rules out</h4>
+<ul>
+<li><b>A sudden catastrophic failure.</b> The aircraft flew for nearly seven more hours and executed precise navigation.</li>
+<li><b>An uncontrolled fire from the outset.</b> A fire severe enough to kill communications would not leave an aircraft flying a clean turn back across the peninsula, past Penang, and up an airway.</li>
+<li><b>A landing anywhere.</b> The widening ring sequence requires sustained departure flight; the confirmed debris requires an ocean ending.</li>
+<li><b>The northern corridor.</b> The Doppler residue does not fit a northbound track on any of the six handshakes.</li>
+<li><b>A flaps-down ditching.</b> The Pemba Island flap was most likely retracted when it separated.</li>
+</ul>
+</div>
+<div class="card">
+<h4 style="margin-top:0">What remains on the table</h4>
+<ul>
+<li><b>Deliberate diversion by someone on the flight deck</b>, followed by hours of flight to fuel exhaustion. The Malaysian report concluded the departure from the route was not caused by anomalies in the aircraft's systems, and the manner of the turn points to manual input.</li>
+<li><b>Unlawful interference by a third party.</b> Explicitly not ruled out by the 2018 report, though no supporting evidence was found.</li>
+<li><b>A hypoxia event after an initial deliberate act</b>, leaving an unresponsive crew and an aircraft flying on until the tanks emptied.</li>
+<li><b>Some progressive emergency</b> that disabled communications and incapacitated everyone aboard. Hard to reconcile with the turn's precision, but not formally excluded.</li>
+</ul>
+</div>
+</div>
+
+<h3>The captain's simulator</h3>
+<p>This is the single most-cited piece of circumstantial evidence and it deserves to be stated precisely, because it is routinely overstated in both directions. Malaysia gave the FBI hard drives from Captain Zaharie's home-built Microsoft Flight Simulator X rig. Investigators recovered <b>six deleted data points</b> from a session, saved weeks before the flight, that together traced a route out over the Strait of Malacca and deep into the southern Indian Ocean, ending with fuel exhaustion. Australia's coordination centre confirmed that someone had plotted a course to the southern Indian Ocean. Malaysia's transport minister confirmed the path existed, while stressing it was one of many thousands of routes on the machine and that it proved nothing about intent. The FBI's earlier public characterisation of the simulator had been that nothing suspicious was found.</p>
+<p>So: the data points are real, the resemblance is striking, and six saved positions out of thousands of simulator sessions is not proof of planning. It is an uncomfortable coincidence that has never been explained away and never been elevated to a finding. The 2018 official report declined to attribute the diversion to any individual.</p>
+</section>
+
+<section id="now">
+<div class="num">10 — The answer</div>
+<h2>So where is it, right now?</h2>
+<p class="lede">On the seabed of the southern Indian Ocean, almost certainly within about 50 km of the 7th arc, most probably between 33°S and 36°S, at a depth of roughly 4,000 metres — in an area a ship is scanning tonight.</p>
+
+<div class="cols">
+<div>
+<p>The honest short version: <b>the wreck is a debris field, not an aeroplane.</b> After a high-speed water impact a 777 breaks into tens of thousands of pieces. What sonar is hunting is a scatter of metal a few hundred metres across, lying on sediment, mostly buried in places, among ridges and ravines that were blank spaces on the map until 2014.</p>
+<p>The reason it has not been found is not that the physics is wrong. It is that the uncertainty along the arc is about 2,000 km long, the uncertainty across it is tens of kilometres, the terrain is among the worst in any ocean, and the searchable weather window at those latitudes is a few months a year. Roughly 240,000 km² has been covered — an area the size of the United Kingdom — and it has still only eliminated part of the plausible ground.</p>
+<p>Two things would change the picture overnight. One: the current campaign finds it, in which case the recorders are recoverable and the cause is likely determinable. Two: the large barnacles held in France are released for isotope analysis, which could narrow the drift origin far more sharply than any model to date.</p>
+</div>
+<div class="card">
+<h4 style="margin-top:0">Best single estimate</h4>
+<p style="font-size:26px;font-weight:700;color:#fff;margin:4px 0 2px;letter-spacing:-.02em">34.2°S, 93.8°E</p>
+<p style="color:var(--dim);margin-bottom:16px">± roughly 150 km along the arc<br>± roughly 50 km across it</p>
+<table style="margin:0;font-size:13px">
+<tr><td style="border:0;padding:5px 0">Depth</td><td style="border:0;padding:5px 0;color:#fff;text-align:right">~4,000 m</td></tr>
+<tr><td style="border:0;padding:5px 0">Distance from Perth</td><td style="border:0;padding:5px 0;color:#fff;text-align:right">~2,000 km</td></tr>
+<tr><td style="border:0;padding:5px 0">Nearest land</td><td style="border:0;padding:5px 0;color:#fff;text-align:right">~1,800 km</td></tr>
+<tr><td style="border:0;padding:5px 0">Terrain</td><td style="border:0;padding:5px 0;color:#fff;text-align:right">Broken Ridge flank</td></tr>
+<tr><td style="border:0;padding:5px 0">Recorder memory</td><td style="border:0;padding:5px 0;color:#fff;text-align:right">likely still readable</td></tr>
+</table>
+<p style="font-size:12.5px;color:var(--dim2);margin:16px 0 0">Flight recorder memory modules have been recovered intact and read after years underwater at similar depths — notably from AF447, found at 3,900 m after two years. Pressure and cold are not the enemy; impact damage and never finding the box are.</p>
+</div>
+</div>
+</section>
+
+<section id="sources">
+<div class="num">11 — The archive</div>
+<h2>Where the primary material actually lives</h2>
+<p class="lede">An unusual amount of this case is public. These are the sources the analysis above rests on, roughly in order of evidential weight.</p>
+
+<h4>Primary data</h4>
+<table>
+<tr><td style="width:300px"><b>Inmarsat signalling unit log</b> — the raw satellite handshake data, released by Malaysia on 27 May 2014 under pressure from families. 47 pages plus explanatory notes. This is the foundation of everything.</td><td><a href="https://atsb.gov.au/sites/default/files/media/5772619/public_mh370-data-communication-logs.pdf">atsb.gov.au — data communication logs (PDF)</a></td></tr>
+<tr><td><b>MH370 bathymetric and search data</b> — Geoscience Australia's full public release of the Phase 1 seafloor mapping and Phase 2 search data.</td><td><a href="https://www.ga.gov.au/about/projects/marine/mh370-data-release">ga.gov.au — MH370 data release</a></td></tr>
+</table>
+
+<h4>Official reports</h4>
+<table>
+<tr><td style="width:300px"><b>Safety Investigation Report MH370/01/2018</b> — Malaysia's 495-page Annex 13 report, 30 July 2018. The authoritative account of the flight, the radar, the people and the systems.</td><td>Malaysian Ministry of Transport / mirrored widely</td></tr>
+<tr><td><b>The Operational Search for MH370</b> — ATSB final report, 3 October 2017. The definitive account of how the search area was defined and searched.</td><td><a href="https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf">atsb.gov.au (PDF)</a></td></tr>
+<tr><td><b>Definition of Underwater Search Areas</b> (2015) and <b>First Principles Review</b> (Dec 2016) — the ATSB's successive refinements, including the identification of a &lt;25,000 km² highest-likelihood zone.</td><td><a href="https://www.atsb.gov.au/mh370/">atsb.gov.au/mh370</a></td></tr>
+<tr><td><b>CSIRO: The search for MH370 and ocean surface drift</b>, Parts I–III — the drift modelling, including the flaperon float tests.</td><td><a href="https://www.atsb.gov.au/node/102">ATSB operational search reports</a></td></tr>
+</table>
+
+<h4>Peer-reviewed analysis</h4>
+<table>
+<tr><td style="width:300px"><b>Ashton, Shuster Bruce, Colledge &amp; Dickinson (2014), "The Search for MH370"</b>, <i>Journal of Navigation</i> — Inmarsat's own explanation of BTO and BFO. Start here if you want to understand the method.</td><td>Royal Institute of Navigation</td></tr>
+<tr><td><b>Holland (2017/18), "MH370 Burst Frequency Offset Analysis and Implications on Descent Rate at End-of-Flight"</b> — Australia's DST Group on the final two transmissions.</td><td><a href="https://arxiv.org/abs/1702.02432">arXiv:1702.02432</a></td></tr>
+<tr><td><b>Davey et al., "Bayesian Methods in the Search for MH370"</b> — the DST Group's open-access book on the probabilistic analysis that defined the search area.</td><td>Springer, open access</td></tr>
+<tr><td><b>Al-Qattan, Herbert et al. (2023)</b>, <i>AGU Advances</i> — barnacle shell isotope thermometry and the partial drift reconstruction.</td><td>AGU Advances</td></tr>
+<tr><td><b>Lyne (2024)</b>, <i>Journal of Navigation</i> — the dissenting "controlled eastward descent" reading of the final Doppler values. Published, and contested.</td><td>Cambridge University Press</td></tr>
+</table>
+
+<h4>Independent analysis communities</h4>
+<table>
+<tr><td style="width:300px"><b>Victor Iannello — MH370 and Other Investigations</b>. The central technical forum. Home of the UGIB path reconstruction, the high-priority slope recommendation, and rolling coverage of the live search.</td><td><a href="https://mh370.radiantphysics.com/">mh370.radiantphysics.com</a></td></tr>
+<tr><td><b>Richard Godfrey — The Search for MH370</b>. Drift analysis, Boeing performance modelling and the contested WSPR work.</td><td><a href="https://www.mh370search.com/">mh370search.com</a></td></tr>
+<tr><td><b>mh370wiki</b> and <b>mh370map</b> — a structured transcription of the official timeline, and a debris/search tracker with live vessel positions.</td><td><a href="https://www.mh370wiki.net/">mh370wiki.net</a> · <a href="https://mh370map.com/">mh370map.com</a></td></tr>
+<tr><td><b>Ocean Infinity</b> — operator statements and campaign summaries.</td><td><a href="https://oceaninfinity.com/">oceaninfinity.com</a></td></tr>
+</table>
+<p class="note">A caution worth stating plainly: this subject attracts an enormous volume of confident, well-produced, wrong material — including AI-generated "MH370 found" content that recycles stock imagery. <b>As of today no wreckage has been located and no government, airline or search operator has announced a find.</b> If that changes it will be announced to the families first, and it will be on the Malaysian Ministry of Transport's record before it is anywhere else.</p>
+</section>
+
+<section id="next" style="border-bottom:0">
+<div class="num">12 — The open questions</div>
+<h2>What would actually settle it</h2>
+<div class="cols">
+<div>
+<ul>
+<li><b>Finish the contracted area.</b> About half the 15,000 km² zone remains. The ship is on it now, with until mid-2027 on the clock.</li>
+<li><b>Release the large barnacles.</b> The biggest <i>Lepas</i> specimens from the flaperon, held in France, carry the longest temperature record and have never been analysed with the 2023 method.</li>
+<li><b>Re-examine the skipped slopes.</b> Steep terrain on Broken Ridge's flanks was poorly covered in 2015–18 and modern AUVs handle it far better.</li>
+<li><b>Resolve dive versus glide.</b> If the final Doppler values are trusted, the search box is narrow. If they are not, it widens by a factor of several — and nothing else in the dataset settles it.</li>
+<li><b>Check the cheap outliers.</b> A site like the Java acoustic candidate could be eliminated in days rather than seasons.</li>
+</ul>
+</div>
+<div class="card">
+<h4 style="margin-top:0">The thing to hold on to</h4>
+<p>MH370 is not unfindable, and it is not supernatural. It is a large metal object at a known distance from a satellite at a known time, in an ocean that is very deep, very rough and very large, and that nobody had mapped.</p>
+<p>Every campaign that comes back empty makes the remaining ground smaller. That is not nothing — it is how this ends, if it ends.</p>
+<p style="margin-bottom:0;color:var(--dim);font-size:14px">239 people are still out there, and the families have spent twelve years making sure nobody gets to quietly stop looking.</p>
+</div>
+</div>
+</section>
+
+</div>
+
+<style>
+footer{padding:30px 0 50px;color:var(--dim2);font-size:12.5px}
+footer a{color:var(--dim)}
+</style>
+<footer><div class="wrap">
+Compiled 29 December 2026 from public sources. Maps and diagrams are original schematics drawn from published coordinates and figures; coastlines are stylised and arcs are reconstructed from published burst-timing values, accurate for reading but not for navigation. Status of the live search as of 27 December 2026.
+</div></footer>
+
+</body>
+</html>
